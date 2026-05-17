@@ -1,0 +1,13 @@
+product_id,product_name,category,unit_cost,selling_price,supplier
+PROD-0002,Product 2,Electronics,104.88,-112.37,Supplier D
+PROD-0093,Product 93,Fashion,115.3,-156.59,Supplier D
+PROD-0193,Product 193,Fashion,105.05,-175.15,Supplier C
+PROD-0253,Product 253,Food,105.04,-87.69,Supplier C
+PROD-0318,Product 318,Food,75.02,-89.17,Supplier C
+PROD-0352,Product 352,Beauty,28.62,-107.7,Supplier C
+PROD-0354,Product 354,Office,55.38,-82.52,Supplier A
+PROD-0377,Product 377,Electronics,19.11,-27.91,Supplier C
+PROD-0409,Product 409,Fashion,61.85,-160.69,Supplier B
+PROD-0419,Product 419,Electronics,46.01,-195.39,Supplier C
+PROD-0466,Product 466,Fashion,94.11,-178.82,Supplier A
+PROD-0471,Product 471,Electronics,76.79,-12.58,Supplier C

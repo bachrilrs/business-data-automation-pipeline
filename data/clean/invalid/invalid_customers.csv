@@ -1,0 +1,21 @@
+customer_id,first_name,last_name,email,country,signup_date,segment,acquisition_channel
+CUST-00483,Lina,Moreau,invalid_email,Suisse,2025-09-06,New,Organic Social
+CUST-00580,Emma,Petit,invalid_email,France,2025-07-02,New,Organic Social
+CUST-01072,Hugo,Martin,invalid_email,France,2025-03-02,New,Referral
+CUST-01512,Hugo,Richard,invalid_email,France,2025-07-02,Returning,Email
+CUST-01666,Noah,Petit,invalid_email,Belgique,2025-02-17,New,SEO
+CUST-02215,Emma,Leroy,invalid_email,France,2025-08-01,New,Email
+CUST-02400,Nina,Richard,invalid_email,Suisse,2025-11-27,New,Email
+CUST-02471,Ines,Richard,invalid_email,France,2025-08-08,New,Email
+CUST-02731,Jules,Robert,invalid_email,France,2025-02-10,New,Organic Social
+CUST-03383,Jules,Martin,invalid_email,France,2025-05-07,New,Paid Ads
+CUST-03711,Noah,Petit,invalid_email,France,2025-02-20,Returning,Email
+CUST-04044,Emma,Leroy,invalid_email,France,2025-10-31,New,Paid Ads
+CUST-04575,Nina,Dubois,invalid_email,France,2025-05-08,New,Paid Ads
+CUST-05523,Leo,Dubois,invalid_email,France,2025-07-20,Returning,Organic Social
+CUST-06300,Hugo,Petit,invalid_email,France,2025-02-27,New,Referral
+CUST-06316,Lucas,Moreau,invalid_email,France,2025-10-17,Returning,Referral
+CUST-06366,Chloe,Petit,invalid_email,Belgique,2025-03-16,New,Email
+CUST-07546,Nina,Martin,invalid_email,France,2025-07-06,At Risk,Email
+CUST-07580,Nina,Dubois,invalid_email,France,2025-06-24,Returning,SEO
+CUST-07723,Leo,Leroy,invalid_email,Suisse,2025-04-08,New,SEO
