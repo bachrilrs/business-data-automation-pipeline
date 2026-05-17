@@ -1,0 +1,17 @@
+paths:
+  raw: data/raw
+  processed: data/processed
+  exports: data/exports
+  logs: logs
+
+business_rules:
+  valid_order_status:
+    - paid
+    - shipped
+    - cancelled
+    - refunded
+    - pending
+  valid_currencies:
+    - EUR
+    - USD
+    - GBP
