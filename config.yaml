@@ -1,17 +1,26 @@
-paths:
-  raw: data/raw
-  processed: data/processed
-  exports: data/exports
-  logs: logs
+profile: dev
 
-business_rules:
-  valid_order_status:
-    - paid
-    - shipped
-    - cancelled
-    - refunded
-    - pending
-  valid_currencies:
-    - EUR
-    - USD
-    - GBP
+project:
+  name: "Business Data Automation Pipeline"
+  version: "0.1.0"
+
+paths:
+  raw_dir: "data/raw"
+  clean_dir: "data/clean"
+  exports_dir: "data/exports"
+  figures_dir: "dashboards/figures"
+  logs_dir: "logs"
+  reports_dir: "reports"
+
+datasets:
+  required:
+    - customers.csv
+    - orders.csv
+    - products.csv
+    - returns.csv
+    - stock.csv
+    - marketing_campaigns.csv
+
+logging:
+  level: "INFO"
+  file: "pipeline.log"

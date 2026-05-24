@@ -30,14 +30,19 @@ color_palette_categories = {
     "Fashion": "#e377c2",
 }
 
-def plot_monthly_revenue(input_dir: str | Path = EXPORT_DIR, output_dir: str | Path = FIGURE_DIR) -> None:
+
+def plot_monthly_revenue(
+    input_dir: str | Path = EXPORT_DIR, output_dir: str | Path = FIGURE_DIR
+) -> None:
     output_dir = ensure_output_dir(output_dir)
 
     df = load_csv(Path(input_dir) / "monthly_revenue.csv")
     require_columns(df, ["month", "revenue"], "monthly_revenue.csv")
 
     plt.figure(figsize=(10, 5))
-    plt.plot(df["month"], df["revenue"], marker="o", color=color_palette_kpi["total_revenue"])
+    plt.plot(
+        df["month"], df["revenue"], marker="o", color=color_palette_kpi["total_revenue"]
+    )
     plt.title("Monthly Revenue")
     plt.xlabel("Month")
     plt.ylabel("Revenue")
@@ -46,7 +51,9 @@ def plot_monthly_revenue(input_dir: str | Path = EXPORT_DIR, output_dir: str | P
     save_plot(output_dir / "monthly_revenue.png")
 
 
-def plot_channel_performance(input_dir: str | Path = EXPORT_DIR, output_dir: str | Path = FIGURE_DIR) -> None:
+def plot_channel_performance(
+    input_dir: str | Path = EXPORT_DIR, output_dir: str | Path = FIGURE_DIR
+) -> None:
     output_dir = ensure_output_dir(output_dir)
 
     df = load_csv(Path(input_dir) / "channel_performance.csv")
@@ -55,7 +62,11 @@ def plot_channel_performance(input_dir: str | Path = EXPORT_DIR, output_dir: str
     df = df.sort_values("revenue", ascending=False)
 
     plt.figure(figsize=(8, 5))
-    plt.bar(df["channel"], df["revenue"], color=[color_palette_categories.get(c, "#4f37b9") for c in df["channel"]])
+    plt.bar(
+        df["channel"],
+        df["revenue"],
+        color=[color_palette_categories.get(c, "#4f37b9") for c in df["channel"]],
+    )
     plt.title("Revenue by Channel")
     plt.xlabel("Channel")
     plt.ylabel("Revenue (€)")
@@ -65,6 +76,7 @@ def plot_channel_performance(input_dir: str | Path = EXPORT_DIR, output_dir: str
 
 
 def plot_top_products(input_dir: str | Path = EXPORT_DIR, output_dir: str | Path = FIGURE_DIR) -> None:
+
     output_dir = ensure_output_dir(output_dir)
 
     df = load_csv(Path(input_dir) / "top_products.csv")
@@ -73,7 +85,11 @@ def plot_top_products(input_dir: str | Path = EXPORT_DIR, output_dir: str | Path
     df = df.sort_values("revenue", ascending=True).tail(10)
 
     plt.figure(figsize=(10, 6))
-    plt.barh(df["product_name"], df["revenue"], color=[color_palette_categories.get(c, "#4f37b9") for c in df["product_name"]])
+    plt.barh(
+        df["product_name"],
+        df["revenue"],
+        color=[color_palette_categories.get(c, "#4f37b9") for c in df["product_name"]],
+    )
     plt.title("Top Products by Revenue")
     plt.xlabel("Revenue (€)")
     plt.ylabel("Product")
@@ -81,7 +97,9 @@ def plot_top_products(input_dir: str | Path = EXPORT_DIR, output_dir: str | Path
     save_plot(output_dir / "top_products.png")
 
 
-def plot_top_categories(input_dir: str | Path = EXPORT_DIR, output_dir: str | Path = FIGURE_DIR) -> None:
+def plot_top_categories(
+    input_dir: str | Path = EXPORT_DIR, output_dir: str | Path = FIGURE_DIR
+) -> None:
     output_dir = ensure_output_dir(output_dir)
 
     df = load_csv(Path(input_dir) / "top_categories.csv")
@@ -90,7 +108,11 @@ def plot_top_categories(input_dir: str | Path = EXPORT_DIR, output_dir: str | Pa
     df = df.sort_values("revenue", ascending=False)
 
     plt.figure(figsize=(9, 5))
-    plt.bar(df["category"], df["revenue"], color=[color_palette_categories.get(c, "#4f37b9") for c in df["category"]])
+    plt.bar(
+        df["category"],
+        df["revenue"],
+        color=[color_palette_categories.get(c, "#4f37b9") for c in df["category"]],
+    )
     plt.title("Revenue by Category")
     plt.xlabel("Category")
     plt.ylabel("Revenue (€)")
@@ -99,7 +121,9 @@ def plot_top_categories(input_dir: str | Path = EXPORT_DIR, output_dir: str | Pa
     save_plot(output_dir / "top_categories.png")
 
 
-def run_kpi_plots(input_dir: str | Path = EXPORT_DIR, output_dir: str | Path = FIGURE_DIR) -> None:
+def run_kpi_plots(
+    input_dir: str | Path = EXPORT_DIR, output_dir: str | Path = FIGURE_DIR
+) -> None:
     plot_monthly_revenue(input_dir, output_dir)
     plot_channel_performance(input_dir, output_dir)
     plot_top_products(input_dir, output_dir)

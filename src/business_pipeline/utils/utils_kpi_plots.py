@@ -30,6 +30,4 @@ def require_columns(df: pd.DataFrame, required_columns: list[str], dataset_name:
     missing = [col for col in required_columns if col not in df.columns]
 
     if missing:
-        raise ValueError(
-            f"Missing columns in {dataset_name}: {missing}"
-        )
+        raise ValueError(f"Missing columns in {dataset_name}: {missing}")

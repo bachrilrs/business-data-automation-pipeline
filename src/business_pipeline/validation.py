@@ -1,9 +1,11 @@
-def validate_schema(df, required_columns):
-    missing = [c for c in required_columns if c not in df.columns]
-    if missing:
-        raise ValueError(f"Missing columns: {missing}")
-    return True
+from __future__ import annotations
 
-def main():
-# todo
-    pass
+from pathlib import Path
+
+
+def run_validation(raw_dir: str | Path, exports_dir: str | Path) -> None:
+    raw_dir = Path(raw_dir)
+    exports_dir = Path(exports_dir)
+    exports_dir.mkdir(parents=True, exist_ok=True)
+
+    print(f"Validation step placeholder: {raw_dir} -> {exports_dir}")

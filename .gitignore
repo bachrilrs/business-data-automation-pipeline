@@ -72,6 +72,25 @@ instance/
 # Sphinx documentation
 docs/_build/
 
+
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+.venv/
+.env
+
+logs/*.log
+
+data/clean/
+data/exports/
+dashboards/figures/
+
+.ipynb_checkpoints/
+.pytest_cache/
+.coverage
+htmlcov/
+
 # PyBuilder
 .pybuilder/
 target/

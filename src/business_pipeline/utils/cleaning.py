@@ -1,7 +1,12 @@
 from pathlib import Path
 import pandas as pd
 
-from .eda import standardize_column_names, strip_string_columns, remove_duplicates, check_email_format
+from .eda import (
+    standardize_column_names,
+    strip_string_columns,
+    remove_duplicates,
+    check_email_format,
+)
 
 # GENERIC CLEANING
 
@@ -14,7 +19,10 @@ def clean_base(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def isolate_invalid_rows(df: pd.DataFrame,mask: pd.Series,) -> tuple[pd.DataFrame, pd.DataFrame]:
+def isolate_invalid_rows(
+    df: pd.DataFrame,
+    mask: pd.Series,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
     valid_df = df[~mask].copy()
     invalid_df = df[mask].copy()
     return valid_df, invalid_df
@@ -40,6 +48,7 @@ STATUS_MAPPING = {
 
 # CLEANING FUNCTIONS FOR ORDERS DATASET
 
+
 def clean_orders(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     df = clean_base(df)
 
@@ -52,9 +61,7 @@ def clean_orders(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
         df[col] = pd.to_numeric(df[col], errors="coerce")
 
     df["revenue"] = (
-        df["unit_price"]
-        * df["quantity"]
-        * (1 - df["discount_pct"] / 100)
+        df["unit_price"] * df["quantity"] * (1 - df["discount_pct"] / 100)
     ).round(2)
 
     invalid_mask = (
@@ -70,7 +77,9 @@ def clean_orders(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
 
     return isolate_invalid_rows(df, invalid_mask)
 
+
 # CLEANING FUNCTIONS FOR CUSTOMERS DATASET
+
 
 def clean_customers(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     df = clean_base(df)
@@ -87,7 +96,9 @@ def clean_customers(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
 
     return isolate_invalid_rows(df, invalid_mask)
 
+
 # CLEANING FUNCTIONS FOR PRODUCTS DATASET
+
 
 def clean_products(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     df = clean_base(df)
@@ -100,6 +111,7 @@ def clean_products(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     )
 
     return isolate_invalid_rows(df, invalid_mask)
+
 
 def run_cleaning_pipeline(raw_dir: str | Path, processed_dir: str | Path) -> None:
     raw_dir = Path(raw_dir)

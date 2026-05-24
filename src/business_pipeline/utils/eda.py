@@ -7,6 +7,7 @@ import re
 # BASIC DATASET INFO
 # =========================
 
+
 def dataset_shape(df: pd.DataFrame) -> tuple:
     return df.shape
 
@@ -23,6 +24,7 @@ def dataset_dtypes(df: pd.DataFrame) -> pd.Series:
 # MISSING VALUES
 # =========================
 
+
 def check_missing_values(df: pd.DataFrame) -> pd.Series:
     return df.isna().sum()
 
@@ -34,6 +36,7 @@ def missing_value_percentage(df: pd.DataFrame) -> pd.Series:
 # =========================
 # DUPLICATES
 # =========================
+
 
 def check_duplicates(df: pd.DataFrame) -> int:
     return df.duplicated().sum()
@@ -47,6 +50,7 @@ def check_duplicates_in_column(df: pd.DataFrame, column: str) -> int:
 # PRIMARY KEY
 # =========================
 
+
 def primary_key_check(df: pd.DataFrame, column: str) -> bool:
     return df[column].notna().all() and df[column].is_unique
 
@@ -54,6 +58,7 @@ def primary_key_check(df: pd.DataFrame, column: str) -> bool:
 # =========================
 # NUMERIC CHECKS
 # =========================
+
 
 def check_negative_values(df: pd.DataFrame, column: str) -> int:
     values = pd.to_numeric(df[column], errors="coerce")
@@ -86,9 +91,11 @@ def check_outliers_iqr(df: pd.DataFrame, column: str) -> pd.DataFrame:
 # DATETIME VALIDATION
 # =========================
 
+
 def check_datetime_format(df: pd.DataFrame, column: str) -> int:
     parsed = pd.to_datetime(df[column], errors="coerce")
     return parsed.isna().sum()
+
 
 def check_future_dates(df: pd.DataFrame, column: str) -> int:
 
@@ -96,13 +103,16 @@ def check_future_dates(df: pd.DataFrame, column: str) -> int:
 
     return int((dates > pd.Timestamp.today()).sum())
 
+
 # =========================
 # EMAIL PHONE NUMBER VALIDATION
 # =========================
 
+
 def check_email_format(df: pd.DataFrame, column: str = "email") -> int:
     pattern = r"^[\w\.-]+@[\w\.-]+\.\w+$"
     return (~df[column].astype(str).str.match(pattern)).sum()
+
 
 def check_phone_format(df: pd.DataFrame, column: str = "phone") -> int:
     pattern = r"^\+?(\d{1,3})?[-.\s]?\(?\d{1,4}?\)?[-.\s]?\d{1,4}[-.\s]?\d{1,9}$"
@@ -112,6 +122,7 @@ def check_phone_format(df: pd.DataFrame, column: str = "phone") -> int:
 # =========================
 # CATEGORY / ENUM CHECKS
 # =========================
+
 
 def check_allowed_values(
     df: pd.DataFrame,
@@ -124,6 +135,7 @@ def check_allowed_values(
 # =========================
 # FOREIGN KEY CHECKS
 # =========================
+
 
 def check_foreign_key(
     child_df: pd.DataFrame,
@@ -138,19 +150,17 @@ def check_foreign_key(
 # DATA CLEANING HELPERS
 # =========================
 
+
 def check_required_columns(df: pd.DataFrame, required_columns: list[str]) -> list[str]:
     return [col for col in required_columns if col not in df.columns]
+
 
 def remove_duplicates(df: pd.DataFrame) -> pd.DataFrame:
     return df.drop_duplicates()
 
 
 def standardize_column_names(df: pd.DataFrame) -> pd.DataFrame:
-    df.columns = (
-        df.columns.str.strip()
-        .str.lower()
-        .str.replace(" ", "_")
-    )
+    df.columns = df.columns.str.strip().str.lower().str.replace(" ", "_")
     return df
 
 
@@ -182,6 +192,7 @@ def fill_missing_values(
 # KPI HELPERS
 # =========================
 
+
 def total_revenue(df: pd.DataFrame, revenue_column: str = "revenue") -> float:
     return round(df[revenue_column].sum(), 2)
 
@@ -202,6 +213,7 @@ def revenue_by_group(
         .sort_values(revenue_column, ascending=False)
     )
 
+
 def check_revenue_consistency(df: pd.DataFrame) -> int:
 
     expected = df["unit_price"] * df["quantity"] * (1 - df["discount_pct"] / 100)
@@ -209,13 +221,17 @@ def check_revenue_consistency(df: pd.DataFrame) -> int:
     return int((diff > 0.01).sum())
 
 
-
-
 # =========================
 # MARKDOWN REPORT
 # =========================
 
-def mini_report_to_md( name: str, df: pd.DataFrame, output_path: str | Path, primary_key: str | None = None,) -> None:
+
+def mini_report_to_md(
+    name: str,
+    df: pd.DataFrame,
+    output_path: str | Path,
+    primary_key: str | None = None,
+) -> None:
 
     output_path = Path(output_path)
 
@@ -234,19 +250,27 @@ def mini_report_to_md( name: str, df: pd.DataFrame, output_path: str | Path, pri
     lines.append("## Data Types\n")
     dtypes_df = df.dtypes.astype(str).reset_index()
     dtypes_df.columns = ["column", "dtype"]
-    lines.append(dtypes_df.to_markdown(index=False, tablefmt="github",disable_numparse=True))
+    lines.append(
+        dtypes_df.to_markdown(index=False, tablefmt="github", disable_numparse=True)
+    )
     lines.append("\n")
 
     lines.append("## Missing Values\n")
     missing_df = df.isna().sum().reset_index()
     missing_df.columns = ["column", "missing_count"]
-    lines.append(missing_df.to_markdown(index=False, tablefmt="github",disable_numparse=True))
+    lines.append(
+        missing_df.to_markdown(index=False, tablefmt="github", disable_numparse=True)
+    )
     lines.append("\n")
 
     lines.append("## Missing Percentage\n")
     missing_pct_df = (df.isna().mean() * 100).round(2).reset_index()
     missing_pct_df.columns = ["column", "missing_pct"]
-    lines.append(missing_pct_df.to_markdown(index=False, tablefmt="github",disable_numparse=True))
+    lines.append(
+        missing_pct_df.to_markdown(
+            index=False, tablefmt="github", disable_numparse=True
+        )
+    )
     lines.append("\n")
 
     lines.append("## Duplicate Rows\n")
@@ -255,16 +279,18 @@ def mini_report_to_md( name: str, df: pd.DataFrame, output_path: str | Path, pri
     if primary_key and primary_key in df.columns:
         lines.append("## Primary Key Check\n")
         lines.append(f"- Unique: {df[primary_key].is_unique}")
-        lines.append(
-            f"- Duplicate values: {df.duplicated(subset=[primary_key]).sum()}"
-        )
+        lines.append(f"- Duplicate values: {df.duplicated(subset=[primary_key]).sum()}")
         lines.append("\n")
 
     numeric_cols = df.select_dtypes(include="number").columns
 
     if len(numeric_cols) > 0:
         lines.append("## Numeric Summary\n")
-        lines.append(df[numeric_cols].describe().to_markdown(tablefmt="github",disable_numparse=True))
+        lines.append(
+            df[numeric_cols]
+            .describe()
+            .to_markdown(tablefmt="github", disable_numparse=True)
+        )
         lines.append("\n")
 
     output_path.write_text("\n".join(lines), encoding="utf-8")

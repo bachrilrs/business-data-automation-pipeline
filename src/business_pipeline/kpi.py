@@ -94,8 +94,7 @@ def compute_kpis():
         "monthly_revenue": monthly_revenue,
         "channel_performance": channel_performance,
         "top_products": top_products,
-        "top_categories": top_categories,
-    }
+        "top_categories": top_categories,}
 
 
 def export_kpis(kpis: dict[str, pd.DataFrame]):

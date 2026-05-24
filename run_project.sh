@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -e
-
+set -euo pipefail
 echo "Starting Business Data Automation Pipeline..."
-python -m src.business_pipeline.pipeline
+
+python -m business_pipeline.cli run -v
