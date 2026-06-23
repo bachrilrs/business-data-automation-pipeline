@@ -1,0 +1,4 @@
+product_id,product_name,category,unit_cost,selling_price,supplier
+PROD-001,Office Chair,Office,70,120,Supplier A
+PROD-002,Desk Lamp,Home,35,80,Supplier B
+PROD-003,Notebook Pack,Office,5,12,Supplier A

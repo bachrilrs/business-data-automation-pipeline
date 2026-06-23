@@ -1,0 +1,2 @@
+return_id,order_id,return_date,reason,refund_amount
+RET-001,ORD-002,2026-02-08,damaged,80

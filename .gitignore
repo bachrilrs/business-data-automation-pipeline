@@ -44,6 +44,7 @@ htmlcov/
 .coverage
 .coverage.*
 .cache
+.matplotlib-cache/
 nosetests.xml
 coverage.xml
 *.cover
@@ -81,6 +82,7 @@ __pycache__/
 .env
 
 logs/*.log
+logs/*.log.*
 
 data/clean/
 data/exports/

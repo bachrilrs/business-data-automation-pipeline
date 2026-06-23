@@ -10,6 +10,7 @@ from business_pipeline.exports import run_exports
 from business_pipeline.kpi import run_kpi
 from business_pipeline.kpi_plots import run_kpi_plots
 from business_pipeline.logging_config import setup_logging
+from business_pipeline.reporting import generate_business_report
 from business_pipeline.utils.cleaning import run_cleaning_pipeline
 from business_pipeline.validation import run_validation
 
@@ -57,12 +58,21 @@ def main(
 
         if stage in {"all", "kpi"}:
             logger.info("Stage: KPI")
-            run_kpi()
-            run_exports()
+            run_kpi(config.clean_dir, config.exports_dir, config.raw_dir)
+            run_exports(config.clean_dir, config.exports_dir)
 
         if stage in {"all", "plot"}:
             logger.info("Stage: plots")
             run_kpi_plots(config.exports_dir, config.figures_dir)
+
+        if stage in {"all", "report"}:
+            logger.info("Stage: business report")
+            generate_business_report(
+                config.raw_dir,
+                config.clean_dir,
+                config.exports_dir,
+                config.reports_dir,
+            )
 
         elapsed = time.perf_counter() - start
         logger.info("Pipeline completed successfully in %.2fs", elapsed)

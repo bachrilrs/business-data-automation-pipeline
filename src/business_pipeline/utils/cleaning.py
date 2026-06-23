@@ -113,6 +113,22 @@ def clean_products(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     return isolate_invalid_rows(df, invalid_mask)
 
 
+def clean_returns(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    df = clean_base(df)
+
+    df["return_date"] = pd.to_datetime(df["return_date"], errors="coerce")
+    df["refund_amount"] = pd.to_numeric(df["refund_amount"], errors="coerce")
+
+    invalid_mask = (
+        df["return_id"].isna()
+        | df["order_id"].isna()
+        | df["return_date"].isna()
+        | (df["refund_amount"] < 0)
+    )
+
+    return isolate_invalid_rows(df, invalid_mask)
+
+
 def run_cleaning_pipeline(raw_dir: str | Path, processed_dir: str | Path) -> None:
     raw_dir = Path(raw_dir)
     processed_dir = Path(processed_dir)
@@ -122,10 +138,15 @@ def run_cleaning_pipeline(raw_dir: str | Path, processed_dir: str | Path) -> Non
         "orders": clean_orders,
         "customers": clean_customers,
         "products": clean_products,
+        "returns": clean_returns,
     }
 
     for name, cleaner in datasets.items():
-        df = pd.read_csv(raw_dir / f"{name}.csv")
+        input_path = raw_dir / f"{name}.csv"
+        if not input_path.exists() and name == "returns":
+            continue
+
+        df = pd.read_csv(input_path)
         clean_df, invalid_df = cleaner(df)
 
         save_processed(clean_df, processed_dir / f"clean_{name}.csv")

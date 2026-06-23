@@ -1,0 +1,4 @@
+customer_id,first_name,last_name,email,country,signup_date,segment,acquisition_channel
+CUST-001,Emma,Petit,emma.petit@example.com,France,2026-01-05,Returning,SEO
+CUST-002,Leo,Durand,leo.durand@example.com,France,2026-01-07,New,Paid Ads
+CUST-003,Lea,Dubois,bad-email,France,2026-01-09,New,Email

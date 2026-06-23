@@ -2,27 +2,29 @@
 from pathlib import Path
 import pandas as pd
 
+from business_pipeline.dashboard_export import export_dashboard_kpi_data
+
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
 
-CLEAN_DIR = ROOT_DIR / "data" / "clean"
-EXPORT_DIR = ROOT_DIR / "data" / "exports"
-EXPORT_DIR.mkdir(parents=True, exist_ok=True)
+DEFAULT_CLEAN_DIR = ROOT_DIR / "data" / "clean"
+DEFAULT_EXPORT_DIR = ROOT_DIR / "data" / "exports"
 
 
-def load_data():
-    orders = pd.read_csv(CLEAN_DIR / "clean_orders.csv")
-    customers = pd.read_csv(CLEAN_DIR / "clean_customers.csv")
-    products = pd.read_csv(CLEAN_DIR / "clean_products.csv")
+def load_data(clean_dir: str | Path = DEFAULT_CLEAN_DIR):
+    clean_dir = Path(clean_dir)
+    orders = pd.read_csv(clean_dir / "clean_orders.csv")
+    customers = pd.read_csv(clean_dir / "clean_customers.csv")
+    products = pd.read_csv(clean_dir / "clean_products.csv")
 
-    returns_path = CLEAN_DIR / "clean_returns.csv"
+    returns_path = clean_dir / "clean_returns.csv"
     returns = pd.read_csv(returns_path) if returns_path.exists() else pd.DataFrame()
 
     return orders, customers, products, returns
 
 
-def compute_kpis():
-    orders, customers, products, returns = load_data()
+def compute_kpis(clean_dir: str | Path = DEFAULT_CLEAN_DIR):
+    orders, customers, products, returns = load_data(clean_dir)
 
     orders["order_date"] = pd.to_datetime(orders["order_date"], errors="coerce")
 
@@ -94,13 +96,40 @@ def compute_kpis():
         "monthly_revenue": monthly_revenue,
         "channel_performance": channel_performance,
         "top_products": top_products,
-        "top_categories": top_categories,}
+        "top_categories": top_categories,
+    }
 
 
-def export_kpis(kpis: dict[str, pd.DataFrame]):
+def export_kpis(
+    kpis: dict[str, pd.DataFrame],
+    export_dir: str | Path = DEFAULT_EXPORT_DIR,
+) -> None:
+    export_dir = Path(export_dir)
+    export_dir.mkdir(parents=True, exist_ok=True)
+
     for name, dataframe in kpis.items():
-        output_path = EXPORT_DIR / f"{name}.csv"
+        output_path = export_dir / f"{name}.csv"
         dataframe.to_csv(output_path, index=False)
+
+
+def export_dashboard_data(
+    clean_dir: str | Path = DEFAULT_CLEAN_DIR,
+    raw_dir: str | Path | None = None,
+) -> Path:
+    orders, customers, products, _returns = load_data(clean_dir)
+    marketing_campaigns = pd.DataFrame()
+
+    if raw_dir is not None:
+        marketing_path = Path(raw_dir) / "marketing_campaigns.csv"
+        if marketing_path.exists():
+            marketing_campaigns = pd.read_csv(marketing_path)
+
+    return export_dashboard_kpi_data(
+        orders,
+        customers,
+        products,
+        marketing_campaigns,
+    )
 
 
 def print_kpis(kpi_summary: pd.DataFrame):
@@ -112,10 +141,16 @@ def print_kpis(kpi_summary: pd.DataFrame):
     print("\nKPI files exported to data/exports/\n")
 
 
-def run_kpi():
-    kpis = compute_kpis()
-    export_kpis(kpis)
+def run_kpi(
+    clean_dir: str | Path = DEFAULT_CLEAN_DIR,
+    export_dir: str | Path = DEFAULT_EXPORT_DIR,
+    raw_dir: str | Path | None = None,
+) -> dict[str, pd.DataFrame]:
+    kpis = compute_kpis(clean_dir)
+    export_kpis(kpis, export_dir)
+    export_dashboard_data(clean_dir, raw_dir)
     print_kpis(kpis["kpi_summary"])
+    return kpis
 
 
 if __name__ == "__main__":

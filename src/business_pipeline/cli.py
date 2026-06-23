@@ -32,11 +32,19 @@ def callback(
 
 
 @app.command()
-def run(stage: str = typer.Option("all", "--stage", "-s", help="Stage to run: all, validate, clean, kpi, plot."),
+def run(
+    stage: str = typer.Option(
+        "all",
+        "--stage",
+        "-s",
+        help="Stage to run: all, validate, clean, kpi, plot, report.",
+    ),
     config: Path = typer.Option(
-        Path("config.yaml"), "--config", "-c", help="Path to config.yaml."),
+        Path("config.yaml"), "--config", "-c", help="Path to config.yaml."
+    ),
     verbose: int = typer.Option(0, "-v", count=True, help="Increase verbosity."),
-    debug: bool = typer.Option(False, "--debug", help="Enable debug logs."),) -> None:
+    debug: bool = typer.Option(False, "--debug", help="Enable debug logs."),
+) -> None:
     """Run the full pipeline or a selected stage."""
 
     main(stage=stage, config_path=config, verbose=_verbosity(verbose, debug))
@@ -73,25 +81,35 @@ def kpi(
 
 
 @app.command()
-def plot(config: Path = typer.Option(Path("config.yaml"), "--config", "-c"),verbose: int = typer.Option(0, "-v", count=True),) -> None:
+def plot(
+    config: Path = typer.Option(Path("config.yaml"), "--config", "-c"),
+    verbose: int = typer.Option(0, "-v", count=True),
+) -> None:
     """Generate KPI plots."""
 
     main(stage="plot", config_path=config, verbose=verbose)
 
+
+@app.command()
+def report(
+    config: Path = typer.Option(Path("config.yaml"), "--config", "-c"),
+    verbose: int = typer.Option(0, "-v", count=True),
+) -> None:
+    """Generate the business Markdown report."""
+
+    main(stage="report", config_path=config, verbose=verbose)
+
+
 @app.command()
 def dashboard() -> None:
-
     """Launch the Streamlit dashboard locally."""
 
     viewer_path = Path(__file__).resolve().parents[2] / "app" / "viewer.py"
 
-    subprocess.run([sys.executable, "-m", "streamlit", "run", str(viewer_path)],check=True,)
-
-
-# typer permet de créer une interface en ligne de commande facilement, avec des commandes et des options bien organisées.
-# Chaque fonction décorée avec @app.command() devient une commande CLI, et les options sont définies avec typer.Option. 
-# Le callback principal gère les options globales comme --version.
+    subprocess.run(
+        [sys.executable, "-m", "streamlit", "run", str(viewer_path)],
+        check=True,
+    )
 
 if __name__ == "__main__":
     app()
-

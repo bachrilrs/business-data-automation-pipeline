@@ -1,0 +1,4 @@
+product_id,warehouse,stock_qty,reorder_threshold
+PROD-001,Paris,12,10
+PROD-002,Lyon,4,8
+PROD-003,Paris,120,20

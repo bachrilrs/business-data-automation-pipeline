@@ -1,0 +1,4 @@
+order_id,customer_id,product_id,order_date,quantity,channel,currency,status,unit_price,discount_pct,revenue
+ORD-001,CUST-001,PROD-001,2026-02-01,2,Shopify,EUR,Paid,120,10,216
+ORD-002,CUST-002,PROD-002,2026-02-03,1,Marketplace,EUR,SHIPPED,80,0,80
+ORD-003,CUST-003,PROD-003,2026-02-05,0,Retail,EUR,paid,50,0,0

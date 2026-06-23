@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from business_pipeline.utils.utils_kpi_plots import *
@@ -43,9 +47,9 @@ def plot_monthly_revenue(
     plt.plot(
         df["month"], df["revenue"], marker="o", color=color_palette_kpi["total_revenue"]
     )
-    plt.title("Monthly Revenue")
-    plt.xlabel("Month")
-    plt.ylabel("Revenue")
+    plt.title("Chiffre d'affaires mensuel")
+    plt.xlabel("Mois")
+    plt.ylabel("Chiffre d'affaires (€)")
     plt.xticks(rotation=45)
 
     save_plot(output_dir / "monthly_revenue.png")
@@ -67,9 +71,9 @@ def plot_channel_performance(
         df["revenue"],
         color=[color_palette_categories.get(c, "#4f37b9") for c in df["channel"]],
     )
-    plt.title("Revenue by Channel")
-    plt.xlabel("Channel")
-    plt.ylabel("Revenue (€)")
+    plt.title("Chiffre d'affaires par canal")
+    plt.xlabel("Canal")
+    plt.ylabel("Chiffre d'affaires (€)")
     plt.xticks(rotation=30)
 
     save_plot(output_dir / "channel_performance.png")
@@ -90,9 +94,9 @@ def plot_top_products(input_dir: str | Path = EXPORT_DIR, output_dir: str | Path
         df["revenue"],
         color=[color_palette_categories.get(c, "#4f37b9") for c in df["product_name"]],
     )
-    plt.title("Top Products by Revenue")
-    plt.xlabel("Revenue (€)")
-    plt.ylabel("Product")
+    plt.title("Top produits par chiffre d'affaires")
+    plt.xlabel("Chiffre d'affaires (€)")
+    plt.ylabel("Produit")
 
     save_plot(output_dir / "top_products.png")
 
@@ -113,9 +117,9 @@ def plot_top_categories(
         df["revenue"],
         color=[color_palette_categories.get(c, "#4f37b9") for c in df["category"]],
     )
-    plt.title("Revenue by Category")
-    plt.xlabel("Category")
-    plt.ylabel("Revenue (€)")
+    plt.title("Chiffre d'affaires par catégorie")
+    plt.xlabel("Catégorie")
+    plt.ylabel("Chiffre d'affaires (€)")
     plt.xticks(rotation=30)
 
     save_plot(output_dir / "top_categories.png")
