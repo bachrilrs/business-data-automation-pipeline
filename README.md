@@ -4,6 +4,18 @@ Projet vitrine freelance : pipeline Python simple qui transforme des exports CSV
 
 Positionnement : **Freelance Python & Data Automation — j'aide les entreprises a automatiser leurs fichiers Excel/CSV, nettoyer leurs donnees, consolider leurs exports et generer des rapports fiables.**
 
+Pipeline d'automatisation de bout en bout conçu pour ingérer, nettoyer et consolider des données d'entreprise complexes (fichiers plats, exports hétérogènes) afin de générer des rapports de Business Intelligence fiables.
+
+Positionnement : **Data Analytics & Automation — Transformer des données brutes en outils de pilotage stratégique.**
+
+## Aperçu des Livrables Générés
+
+Voici les résultats produits automatiquement par le pipeline en quelques secondes :
+
+![Tableau de bord Streamlit](docs/assets/streamlit_dashboard.png)
+
+![Fichier Excel client](docs/assets/excel_report.png)
+
 ## Business use case
 
 Une PME e-commerce exporte regulierement des donnees depuis plusieurs outils : commandes, clients, produits, retours, stock et campagnes marketing.
