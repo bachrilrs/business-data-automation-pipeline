@@ -16,6 +16,8 @@ Voici les résultats produits automatiquement par le pipeline en quelques second
 
 ![Fichier Excel client](docs/assets/excel_report.png)
 
+Voici le lien pour le fichier de rapport business complet : [business_report.md](reports/business_report.md)
+
 ## Business use case
 
 Une PME e-commerce exporte regulierement des donnees depuis plusieurs outils : commandes, clients, produits, retours, stock et campagnes marketing.
