@@ -12,6 +12,8 @@ Positionnement : **Data Analytics & Automation — Transformer des données brut
 
 Voici les résultats produits automatiquement par le pipeline en quelques secondes :
 
+![Dashboard Looker](docs/assets/looker_dashboard.png)
+
 ![Tableau de bord Streamlit](docs/assets/streamlit_dashboard.png)
 
 ![Fichier Excel client](docs/assets/excel_report.png)
