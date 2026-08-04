@@ -1,0 +1,7 @@
+file,status,rows,columns,missing_columns,duplicate_rows,empty_cells
+customers.csv,ok,8080,8,,80,20
+orders.csv,ok,50300,11,,300,101
+products.csv,ok,520,6,,20,0
+returns.csv,ok,2200,5,,0,2
+stock.csv,ok,500,4,,0,0
+marketing_campaigns.csv,ok,120,7,,0,10
