@@ -1,0 +1,39 @@
+name: CI Pipeline & Data Tests
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Run Code Linter (Flake8 & Ruff)
+        run: |
+          flake8 src/ tests/ --max-line-length=88 --ignore=E203,W503
+          ruff check src/
+
+      - name: Run Pytest & Generate Coverage
+        run: |
+          PYTHONPATH=src pytest --cov=business_pipeline --cov-report=xml
+
+      - name: Test ETL Pipeline Execution (Sample Data)
+        run: |
+          DATA_RAW_DIR=data/sample PYTHONPATH=src python -m business_pipeline.cli run --stage all -v
